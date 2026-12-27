@@ -101,6 +101,10 @@ impl Adler32 {
     /// This allows resuming checksum calculation without having to keep the `Adler32` instance
     /// around.
     ///
+    /// Pass a valid Adler-32 checksum, such as one returned by [`Self::checksum`].
+    /// Each 16-bit half of `sum` must be less than 65521. If either half is out of
+    /// range, the result is unspecified, even after writing an empty slice.
+    ///
     /// # Example
     ///
     /// ```

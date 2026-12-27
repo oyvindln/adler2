@@ -9,7 +9,7 @@ impl Adler32 {
         // where MOD = 65521.
         //
         // For efficiency, we can defer the `% MOD` operations as long as neither a nor b overflows:
-        // - Between calls to `write`, we ensure that a and b are always in range 0..MOD.
+        // - Starting from a valid checksum, each write leaves a and b in 0..MOD.
         // - We use 32-bit arithmetic in this function.
         // - Therefore, a and b must not increase by more than 2^32-MOD without performing a `% MOD`
         //   operation.
